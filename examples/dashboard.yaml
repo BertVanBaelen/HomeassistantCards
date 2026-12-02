@@ -1,0 +1,128 @@
+# Example Sections dashboard for the Thuis cards.
+# Replace every entity id with your own. All ids below are generic placeholders.
+# Dashboard > Edit > three dots > Raw configuration editor > paste.
+title: Home
+views:
+  - title: Home
+    path: home
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Comfort
+          - type: custom:thuis-climate-card
+            title: Climate
+            rooms:
+              - entity: climate.living_room
+                name: Living room
+                priority: true
+                temperature: sensor.living_room_temperature
+                humidity: sensor.living_room_humidity
+              - entity: climate.bedroom
+                name: Bedroom
+                priority: true
+              - entity: climate.bathroom
+                name: Bathroom
+              - entity: climate.office
+                name: Office
+                window: binary_sensor.office_window
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Household
+          - type: custom:thuis-map-card
+            title: Who's home
+            home_zone: zone.home
+            trackers:
+              - entity: device_tracker.phone_a
+                name: Person A
+                person: person.person_a
+                battery: sensor.phone_a_battery_level
+              - entity: device_tracker.phone_b
+                name: Person B
+          - type: custom:thuis-car-card
+            title: My EV
+            summary:
+              battery: sensor.my_ev_battery
+              range: sensor.my_ev_range
+              charging: sensor.my_ev_charging_status
+              plugged: binary_sensor.my_ev_plugged_in
+              lock: lock.my_ev
+              inside_temperature: sensor.my_ev_inside_temperature
+              updated: sensor.my_ev_last_update
+            climate:
+              - entity: climate.my_ev
+                name: Preconditioning
+            charging:
+              - entity: switch.my_ev_charging
+                name: Charging
+              - entity: number.my_ev_charge_limit
+                name: Charge limit
+            vehicle:
+              - entity: binary_sensor.my_ev_door_front_left
+                name: Front left door
+            actions:
+              - name: Refresh data
+                entity: button.my_ev_refresh
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living room
+          - type: custom:thuis-media-card
+            title: Media
+            devices:
+              - name: Television
+                power:
+                  mode: toggle
+                  state_entity: media_player.living_room_tv
+                media_player: media_player.living_room_tv
+                remote:
+                  entity: remote.living_room_tv
+                  preset: android_tv_remote   # or philips_tv
+                volume:
+                  mode: remote
+                apps:
+                  - Netflix
+                  - YouTube
+                  # Replace the placeholder ids with the app id/activity your TV
+                  # integration expects (for Android TV: a package name or URL).
+                  # Apps with no launch method are hidden.
+                  - { name: VRT MAX, id: replace-with-app-id }
+                  - { name: Streamz, id: replace-with-app-id }
+              - name: Stereo
+                power:
+                  mode: toggle
+                  state_entity: media_player.living_room_stereo
+                media_player: media_player.living_room_stereo
+                volume:
+                  mode: actions          # IR volume: buttons only, no level shown
+                  up: script.stereo_volume_up
+                  down: script.stereo_volume_down
+                  mute: script.stereo_mute
+              - name: Soundbar
+                power:
+                  mode: button           # stateless IR: shows "Sent", never on/off
+                  action: script.soundbar_power
+                volume:
+                  mode: actions
+                  up: script.soundbar_volume_up
+                  down: script.soundbar_volume_down
+                buttons:
+                  - { name: Input, action: script.soundbar_input }
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Today
+          - type: weather-forecast
+            entity: weather.home
+            forecast_type: daily
+          - type: calendar
+            entities:
+              - calendar.family
+          - type: todo-list
+            entity: todo.shopping

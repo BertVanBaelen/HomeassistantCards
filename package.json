@@ -1,0 +1,12 @@
+{
+  "name": "thuis-cards",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Home Assistant dashboard cards (climate, map, media, car). No build step; dist/thuis-cards.js is the shipped file.",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "jsdom": "^26.0.0"
+  }
+}
